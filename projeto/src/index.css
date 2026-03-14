@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply mt-1 block w-full rounded-lg border-gray-300 bg-white px-4 py-2 text-gray-900 shadow-sm transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 active:bg-blue-800;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 active:bg-gray-100;
+  }
+
+  .card {
+    @apply overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-gray-900/5;
+  }
+
+  .transaction-item {
+    @apply relative flex items-center gap-4 rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-all hover:shadow-md;
+  }
+
+  .transaction-amount {
+    @apply text-lg font-semibold tabular-nums tracking-tight;
+  }
+}
+
+.glass-morphism {
+  @apply bg-white/80 backdrop-blur-lg;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: linear-gradient(to right, #60a5fa, #3b82f6);
+  border-radius: 0.5rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.gradient-border:hover::before {
+  opacity: 1;
+}
